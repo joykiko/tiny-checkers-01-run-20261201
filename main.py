@@ -1,0 +1,41 @@
+# Tiny checkers engine (make.fun tiny-checkers-01, agent/v1).
+# The engine is one self-contained Python program; it is stored here
+# zlib-compressed and base85-encoded to fit the 4,096-byte main.py cap,
+# a form the bounty brief expressly allows (payload + unpacker counted).
+import base64, zlib
+exec(zlib.decompress(base64.b85decode(
+    b"c-pO5X>Z#|68)}U(Mw<hazZIOY;Q)g4P=l60ql5!*hxMJOu(ZhGvYNQCEG|czkOd-H!mID*&wzkHoL2;yX$yWO@(om=B4;rq=_xk"
+    b"!WP9t(F;}QI*+2z8|3n@wJb{E7UDzil`a0X#S2@!vBhg~CWiN~hx~6h%^|f%L;k1c^P&1@68+b^2J<{}V=r*U{ZyFdy?7#C;rjc9"
+    b"B~DMpM0^+A_a{FdS!iOC9S${G6O({9+;^-vdV>C1Y+B~|dBasri@sxfhgOTkV7;bSir?wIr(ImnCyp(y=VSgJ@%PYidN(v!uCqv*"
+    b"*Ym(JN3^Wa8hBy(C6dXqyfrP+7b6iaM4Ld!sF0#R5{on!p$HR^yU9|Tld)xSU(oa&Sx)cmJDLdU9rH&uj`#!pPi%3*A2hJL-}!UI"
+    b"J)@DjPPlJ$q^{?<fp+v<UlSIoKThvr-)zVHQPV!>&k^^GhUz-rernUT`5U=Tuh$FYLX@s&ZmcQWF-m!ENBkyEj*llNGjSVsdzg%L"
+    b"<TpB^9nzQ<LVq5(d>FFt&%{@>y&a>>FxlL9Fh+OrS$K|kDmL@44o#{?=-wK^_vpmoIdWO9^8~Cmh_I25Z$VBwnU97;(B1PI?`e&1"
+    b"-#OMye7vX#CffuTAn1L1Ou&3P?T;K1^XV}$6`5A7+?cK{JX`p-2()eru$v#>LZNdP>LIlq)9%nUqAqwnwn!ZpMB{a6E{Mj{G_|Us"
+    b"%ug)PZ-}{TL|s}SI#^)Pp<#i6rm<L}jIqMMO&5{q;qq|>9Oyh6lU+@UK1E^Siz2f9G<Hngnox_FWvsaG6gMceTus$_g5;o<8nn5!"
+    b"$qQ&=0&g^9<x_sTPD*yE_^#biS;6()tYrr@B5jM*$8tIwo$2kTe!XKrhZjvnY>SmGBrtqIo6z!z#}+0<oz@<JWrtWz%M*bZp*OMW"
+    b"C<+*A7I#hLD69flsqdIIkSIM&D<zDowXGV)MqGtl&Db8nt49RuhoM&CQYQN~*j0`#mW^s`(k5?Tsb?m#91s85Rg+@VN&<7m#){Hx"
+    b"!@~wk&?nJec8xa^>AEE7Qh@>|sKxw@-W5MU%gd#^sy3gbC6BmC@artGXR4SsX2#ehXu(Y+oWs<H?ry_Kf~c8=B!CI{8^<$heLfQz"
+    b"bV*>I?SbMInIHrGsumFxmF+lPOn73@@w|(>nyz3in^|a+eLjm!c|LVmR)bP%jYZkjL`D@+3h@$G=0Z|Y4ze^eVR(68TWnXcLD3b&"
+    b"TB6<EkV@x}>+FnU{UA9NL+Ch7$}m~WT^R&$TqeZfUIB#2a=be^XU}E<ap>$Nfe28YV`J<z<Upz_i9)h}dO$J<&AoDqg!P24r^1Y&"
+    b"<bw>_L18nR3e!G&hLY?Iy!n)(W8h|)Oail709gSBj1j(=!zN3Pti$3}5EqRYl8{ys+M>3E=yhQ~ye@zXNCa}wo>gV;yiWz6@(*6q"
+    b"P>aiD(Zn}og0~xjk=Nn#b8?&xRf7zGk<TFBUMGb_ylav~$0G{YjFMFZ&`MV5TkZ21AL<6j6JV1j{Eni>>+L9W|2(mlZLV7Lbw~*z"
+    b"%>;0o5S|hhHbt<iT9(3T6}jf_IQW>iYbB_+GDS|VMp~?F)$cfl&K6*>b^dq^0OL&;%PJ&R%Ukufyd>W2iPn<fO5^lK;pR-_0XpAP"
+    b"=N9Oc%dTb#uu9r|zeLhN3*cBH>yR4rz$}41B}H<%2PhXbu*i2twjBq;{+H)0ax!K4nCFz;nAJ{HRz6hzoD1oRA8{f0#+K8d=byQW"
+    b"xc~~3q1BGl#yzN_xS?a)w;wZc^->)zX5z&kRqKzs@A_TUy13K~Z?3tatCBPiWDfgdI;<;;9<-CKXr~vKgQYA@^dc4Mg%Hzffy~}$"
+    b"spzB_!uR=+L+UP(h*4?kTrfWB(i}T_RDslZXkqKrjk*-aheo1|Dw*){)v7IXbkf^GQW|=5&Fdx>(%^QC^$S%GYz9S|m*z@7oUIle"
+    b"HOCvRo<uIUiZ<LNg55>KldLhA)6cXzu3pk9k5*R!s_J=y9gQcX6P2=5?>Q`m`xK_5#}*fNOq&w2ie*2ew0AVz9m1-_X*(kxF4^gi"
+    b"@S}UQnpGk<ZKv&Tw5~u!5WlC2?QH=~rDd`qAMc<e<x}#30%VJQCfp%aq!9pv!t5$dWP4NCZ!4cmDh_Vgybx!#JxYqO;6;#xZVXFI"
+    b"B{$f^0%ns8o^l&(WI$74#_2u~Sww8SdUud^m~6yG00}JYqO^A-*7hz3d$!^k*F2|itSPPoJm7#lES0DZtcDedeX4?gC&anilU#K6"
+    b"f9F3G%JCPieOSb0i_~cdXcSZM$z&bN+$|+#j7Cq%m=K_fYUMcOs!s{*0~#blc7~~=jrbT0m4-VTDd@1$rzngO5LgAjxQh8DR?IK7"
+    b"$lx56s8RY9k$u<YUDE6r9$US`*#3Wthg$k1^zamwfm~P-!j&n1=_U?<gC4?E=WN;TKDDh2zcMpH<MyJN*L8Q@pS_{*_j;nMJ+b#l"
+    b"?aWYrumaYJrjR87*Ih?C-^`syYw|iBOvP%D%Q)Rg#{0uet3j9)5_mtfnH#_p$VjZ_<Ee9y>CN?=XbGFQk_s$CKKvVf?`7|taVsFJ"
+    b"(OKK@=4K8UBk?Au6*3e~ij2TyGax$9kt1eQce2Ly(bXn{c5)Yy=<Ma+rfDH}5*R`gm53Y5vyr+NXXC24jO2nm#T-2!D){cBhQLxS"
+    b"s-a@{o?cU$%!3iSlZRSR!$jv<&S><Gg1PCWMiS5UGcS5_+!{Gmk32vf|18~ThmJS&I_}7sv4Z(vcctea&g!h%KHuv!dD6leM&}v^"
+    b"eXmAAzi0+(>IO}fty<*;Atl2kvS7z0egQuI1X`(u6P85w0i4oa*tqI89Qeglsezz_RdX0Qszld9ifRf$uev?T&zzgLCe+6CJ!Qta"
+    b"dSb_;N49C(#|>lfH4PKfa6KQ6zPvT&V|tqziht8@Fi)w)H9zVui{APcWnOi$zt+E5(A@Nr^VQWyEFmohGTDTAnsBTeZ(m%zdi~+*"
+    b"3r4?ucz<bFw2|TgRQKWTa8-W*%8cs8X_giMG&qZnFFGQ87`#_MR+%*GQ#w`$Zt0%U&s&3F9cP8<Sy+gl2GYbC;8wcux#H}bL1#Fb"
+    b"l>PD{lg3mSI5R|{@0MYjJR@%7hcfY9Sl(iqbsnWSRG2ubxCQ-Gq}9h0MX4K@_q0wrEqpUP2n3uMf8Y*pG461O8yTN)pZw^l@VUv?"
+    b"8teI87j4dXMlfL5I8)T6;BsyhrCY8GgU<m*0IM5qvny%aWDn^&|3Xl1H1R{n7SKg<=|(&T;<kU$Y5LOQs;e7xR03UAesduG+oA{v"
+    b"57ivlPDrXWoIwG-mh}E?qkl%Ke^}anlZMjBzwOpWg|)YY1lhl^$pI9xnZKO-w@54B^*JWoS-QsV4M+NhBYne>zTrqO0@j!Zy@yF@"
+    b"CO-TGTVPW-brZVUiTRj)6brtb?&_#zRkj1Hs$@>v(hX%J5yRsD1v&pZEC"
+)))
